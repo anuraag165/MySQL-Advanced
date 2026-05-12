@@ -67,9 +67,25 @@ ORDER BY i.cus_code, i.inv_number, p.p_descript;
 -- =========================
 -- UNION example
 -- =========================
-SELECT * FROM customer
+SELECT 
+    cus_code, 
+    cus_lname, 
+    cus_fname, 
+    cus_initial, 
+    cus_areacode, 
+    cus_phone
+FROM customer
+
 UNION
-SELECT * FROM Customer2;
+
+SELECT 
+    cus_code, 
+    cus_lname, 
+    cus_fname, 
+    NULL AS cus_initial, 
+    NULL AS cus_areacode, 
+    NULL AS cus_phone
+FROM customer2;
 
 -- =========================
 -- Subquery example
